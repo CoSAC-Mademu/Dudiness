@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>DUDINESS</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --verdone:#2f3e30;
+      --bordeaux:#6a2e35;
+      --ocra:#d4a373;
+      --nero:#141414;
+      --panna:#f5efe6;
+      --bordo:#dacdb9;
+      --ink:#1f1b16;
+    }
+
+    *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body{ margin:0; padding:0; }
+    body{
+      background: linear-gradient(180deg, var(--panna), #efe6d8 40%, #e9e0d3 100%);
+      color: var(--ink);
+      font-family: "Work Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.45;
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: clamp(12px, 4vw, 32px);
+    }
+
+    main{
+      width:100%;
+      max-width: 720px;
+      background: #fffdf9cc;
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--bordo);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(20,20,20,.08);
+      padding: clamp(16px, 3.5vw, 28px);
+    }
+
+    header{
+      text-align:center;
+      margin-bottom: 18px;
+    }
+    h1{
+      margin:0 0 6px 0;
+      font-family:"DM Serif Text", serif;
+      font-weight:400;
+      font-size: clamp(26px, 5.4vw, 44px);
+      letter-spacing:.2px;
+      color: var(--verdone);
+    }
+    .subtitle{
+      font-size: clamp(13px, 3.4vw, 16px);
+      color: #5b534a;
+      opacity:.9;
+    }
+
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      align-items:center;
+      margin: 18px 0 10px 0;
+    }
+
+    button.app{
+      cursor:pointer;
+      border:none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight:600;
+      letter-spacing:.2px;
+      font-size: clamp(15px, 4vw, 16px);
+      transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,.06);
+      color: #fff;
+      display:flex; align-items:center; gap:8px;
+    }
+    button.app:active{ transform: translateY(1px) scale(.99); }
+
+    .btn-question{ background: linear-gradient(135deg, var(--verdone), #3c4f3f); }
+    .btn-question:hover{ box-shadow: 0 8px 18px rgba(47,62,48,.25); }
+
+    .btn-challenge{ background: linear-gradient(135deg, var(--bordeaux), #4f2126); }
+    .btn-challenge:hover{ box-shadow: 0 8px 18px rgba(106,46,53,.25); }
+
+    .btn-reset{
+      background: linear-gradient(135deg, var(--ocra), #b88655);
+      color:#231a12;
+    }
+    .btn-reset:hover{ box-shadow: 0 8px 18px rgba(212,163,115,.28); }
+
+    .counters{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      margin: 8px 0 18px 0;
+      font-size: 13px;
+      color:#5e5446;
+    }
+    .chip{
+      padding: 6px 10px;
+      border:1px dashed var(--bordo);
+      border-radius: 999px;
+      background:#fffdfa;
+    }
+
+    .card{
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid var(--bordo);
+      border-radius: 14px;
+      padding: clamp(16px, 3.5vw, 22px);
+      min-height: 128px;
+      display:none;
+      animation: pop .45s cubic-bezier(.2,.9,.2,1);
+      box-shadow: 0 8px 22px rgba(20,20,20,.08);
+    }
+    .card.visible{ display:block; }
+
+    @keyframes pop{
+      0%{ transform: translateY(10px) scale(.98); opacity:0; }
+      100%{ transform: translateY(0) scale(1); opacity:1; }
+    }
+
+    .tag{
+      display:inline-block;
+      font-size: 12px;
+      font-weight:600;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      color:#fff;
+    }
+    .tag.question{ background: var(--verdone); }
+    .tag.challenge{ background: var(--bordeaux); }
+
+    .title{
+      font-family:"DM Serif Text", serif;
+      font-size: clamp(20px, 4.6vw, 28px);
+      color: var(--nero);
+      margin: 2px 0 6px 0;
+    }
+    .text{
+      font-size: clamp(15px, 3.8vw, 18px);
+      color:#2a2622;
+    }
+
+    .timer{
+      margin-top:12px;
+      display:none;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+      color:#463c33;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--ocra);
+    }
+
+    footer{
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--bordo);
+      font-size: 12px;
+      text-align:center;
+      color:#6b6257;
+    }
+
+    /* Accessibility: reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation-duration: .001ms !important; transition-duration:.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DUDINESS</h1>
+      <div class="subtitle">Scegli le regole in base a come ti gira</div>
+    </header>
+
+    <div class="toolbar">
+      <button id="btnQuestion" class="app btn-question">💬 Domanda</button>
+      <button id="btnChallenge" class="app btn-challenge">⚡ Sfida</button>
+      <button id="btnReset" class="app btn-reset" title="Rimescola i mazzi">🔁 Reset mazzi</button>
+    </div>
+
+    <div class="counters">
+      <div class="chip">Domande rimaste: <strong id="countQ">0</strong></div>
+      <div class="chip">Sfide rimaste: <strong id="countC">0</strong></div>
+    </div>
+
+    <section id="card" class="card" aria-live="polite">
+      <span id="tag" class="tag">—</span>
+      <div id="title" class="title"></div>
+      <p id="text" class="text"></p>
+
+      <div id="timer" class="timer">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="timerLabel">Tempo: <strong><span id="timeLeft">30</span>s</strong></span>
+      </div>
+    </section>
+
+    <footer>
+      <div>Palette: verdone • bordeaux • ocra • nero — font DM Serif Text + Work Sans</div>
+    </footer>
+  </main>
+
+  <script>
+    // ————— DATA —————
+    const QUESTIONS = [
+      "Qual è il momento più bello che abbiamo vissuto negli ultimi 3 mesi?",
+      "Se potessi resettare una nostra litigata, quale sarebbe e perché?",
+      "Quando ti senti più complice con me?",
+      "C’è un desiderio che non mi hai ancora detto perché temi lo giudichi?",
+      "Qual è la cosa più strana che ti piace di me?",
+      "Cos’è una cosa che hai imparato sull’amore stando con me finora?",
+      "Sceglieresti di nuovo di stare con me sapendo quello che sai ora?",
+      "Cosa ti do che non sapevi di avere bisogno?",
+      "Cos’è che non mi hai mai chiesto ma avresti sempre voluto?",
+      "Quale momento della nostra relazione vorresti rivivere?",
+      "Qual è il momento di noi a cui pensi quando sei da sola?",
+      "Cos’è la cosa più turn on di me per te?",
+      "Se sparissi per 24 ore, dove sarebbe il primo posto in cui mi cercheresti?",
+      "Se fossi arrestato, per che crimine pensi sarebbe?",
+      "Quando sono arrabbiato, a quale personaggio dei cartoni assomiglio?",
+      "Se scambiassimo vite per un giorno, cosa sarebbe la cosa più difficile da gestire?",
+      "Quale parte di me vorresti capire meglio?",
+      "Cosa ti sembra più naturale nello stare con me?",
+      "Pensi ci siano cose di cui dovremmo parlare e di cui non abbiamo ancora parlato?",
+      "Chi è la prima persona con cui hai parlato di me?",
+      "Qual è la cosa più buffa che pensi di me ma che non mi hai mai detto?",
+      "Se il nostro rapporto fosse un film, quale scena sarebbe la più iconica?",
+      "Quando hai capito che io ti piacevo davvero?",
+      "Qual è un vizio mio che hai imparato ad accettare (anche se ti fa ridere)?",
+      "Che cosa ti sorprende ancora di me nonostante il tempo passato insieme?",
+      "Qual è la conversazione più assurda che abbiamo avuto finora?",
+      "Cosa pensi sia il nostro superpotere di coppia?",
+      "Qual è un gesto piccolissimo che ti fa sentire vicina a me anche nei giorni difficili?",
+      "Quale parte di me trovi più misteriosa o indecifrabile?",
+      "Se dovessi scegliermi un soprannome nuovo oggi, quale sarebbe?"
+    ];
+
+    const CHALLENGES = [
+      "Scegli l’oggetto più strano nella stanza e raccontagli un segreto su di noi.",
+      "Disegna in 15 secondi la nostra ultima litigata (più brutto è, meglio è).",
+      "Fai un’imitazione di me (fisica o vocale) per 10 secondi.",
+      "Scegli una parola a caso e usala per creare una mini poesia su di noi.",
+      "Rappresenta con il corpo un’emozione che hai provato questa settimana.",
+      "Chiudi gli occhi e indica un punto a caso nella stanza → io devo dire un ricordo legato a quell’oggetto o a qualcosa di simile.",
+      "Prendi il telefono e scatta una foto di qualcosa che racconti la tua giornata.",
+      "Scrivi su un foglio un “titolo di film” per la nostra relazione oggi e mostrarmelo.",
+      "Imitami mentre faccio una cosa che ti fa ridere (anche una cavolata piccola)."
+    ];
+
+    // ————— STATE —————
+    let qDeck = [];  // shuffled questions
+    let cDeck = [];  // shuffled challenges
+    let ticking = null;
+    let time = 0;
+
+    // ————— HELPERS —————
+    const $ = sel => document.querySelector(sel);
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+
+    function resetDecks(){
+      qDeck = shuffle(QUESTIONS);
+      cDeck = shuffle(CHALLENGES);
+      updateCounters();
+      $("#card").classList.remove("visible");
+      stopTimer();
+    }
+
+    function updateCounters(){
+      $("#countQ").textContent = qDeck.length;
+      $("#countC").textContent = cDeck.length;
+      // disable buttons if empty
+      $("#btnQuestion").disabled = qDeck.length===0;
+      $("#btnChallenge").disabled = cDeck.length===0;
+      $("#btnQuestion").style.opacity = qDeck.length===0 ? .5 : 1;
+      $("#btnChallenge").style.opacity = cDeck.length===0 ? .5 : 1;
+    }
+
+    function drawQuestion(){
+      stopTimer();
+      if(qDeck.length===0){
+        showCard("Domande finite", "Hai bruciato tutto il mazzo. Premi “Reset mazzi” per ricominciare.", "question");
+        return;
+      }
+      const card = qDeck.shift();
+      updateCounters();
+      showCard("Domanda", card, "question");
+    }
+
+    function drawChallenge(){
+      stopTimer();
+      if(cDeck.length===0){
+        showCard("Sfide finite", "Hai finito anche le sfide. Premi “Reset mazzi” per rimescolare.", "challenge");
+        return;
+      }
+      const card = cDeck.shift();
+      updateCounters();
+
+      // decide if this challenge needs a timer (simple heuristic)
+      const needsTimer = /10 secondi|15 secondi|30 secondi|minuto|minuti/i.test(card);
+      showCard("Sfida", card, "challenge", needsTimer);
+    }
+
+    function showCard(title, text, kind, withTimer=false){
+      const cardEl = $("#card");
+      const tagEl = $("#tag");
+      const titleEl = $("#title");
+      const textEl = $("#text");
+
+      tagEl.textContent = kind === "question" ? "Domanda" : "Sfida";
+      tagEl.className = "tag " + (kind === "question" ? "question" : "challenge");
+      titleEl.textContent = title;
+      textEl.textContent = text;
+
+      // show
+      cardEl.classList.remove("visible");
+      // little delay to retrigger animation
+      setTimeout(()=> cardEl.classList.add("visible"), 10);
+
+      // Timer
+      const timerWrap = $("#timer");
+      if(withTimer){
+        // choose a default sensible time based on text
+        if(/15 secondi/i.test(text)) time = 15;
+        else if(/10 secondi/i.test(text)) time = 10;
+        else if(/30 secondi/i.test(text)) time = 30;
+        else if(/1 minuto/i.test(text)) time = 60;
+        else time = 30;
+
+        $("#timeLeft").textContent = time;
+        timerWrap.style.display = "flex";
+        ticking = setInterval(()=>{
+          time--;
+          $("#timeLeft").textContent = time;
+          if(time<=0) stopTimer(true);
+        }, 1000);
+      }else{
+        timerWrap.style.display = "none";
+      }
+    }
+
+    function stopTimer(ring=false){
+      if(ticking){ clearInterval(ticking); ticking=null; }
+      if(ring){
+        // simple visual ping on end
+        $("#timerLabel").innerHTML = `Tempo: <strong>0</strong>s — <span style="color:var(--bordeaux);font-weight:600">tempo scaduto!</span>`;
+        setTimeout(()=>{
+          $("#timer").style.display="none";
+          $("#timerLabel").innerHTML = `Tempo: <strong><span id="timeLeft">30</span>s</strong>`;
+        }, 1800);
+      }
+    }
+
+    // ————— INIT —————
+    $("#btnQuestion").addEventListener("click", drawQuestion);
+    $("#btnChallenge").addEventListener("click", drawChallenge);
+    $("#btnReset").addEventListener("click", resetDecks);
+
+    resetDecks();
+  </script>
+</body>
+</html>
